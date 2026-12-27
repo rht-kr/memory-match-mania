@@ -182,6 +182,40 @@
     bestEl.textContent = best ? `${best.moves}m · ${formatTime(best.seconds)}` : "—";
   }
 
+  function getCardEmblemMarkup() {
+    if (theme === "arcade") {
+      return `
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect x="14" y="14" width="36" height="36" rx="6" transform="rotate(45 32 32)" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.8" />
+          <rect x="20" y="20" width="24" height="24" rx="4" transform="rotate(45 32 32)" stroke="var(--card-accent-1)" stroke-opacity="0.85" stroke-width="1.4" />
+          <path d="M32 10 L35 29 L54 32 L35 35 L32 54 L29 35 L10 32 L29 29 Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-opacity="0.45" stroke-width="1" />
+          <circle cx="32" cy="32" r="4.5" fill="var(--card-accent-2)" />
+        </svg>
+      `;
+    }
+    if (theme === "nature") {
+      return `
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <circle cx="32" cy="32" r="22" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="4 4" />
+          <path d="M32 12 C40 20 40 28 32 32 C24 28 24 20 32 12 Z" fill="var(--card-accent-1)" fill-opacity="0.28" stroke="var(--card-accent-1)" stroke-width="1.4" />
+          <path d="M32 52 C24 44 24 36 32 32 C40 36 40 44 32 52 Z" fill="var(--card-accent-1)" fill-opacity="0.28" stroke="var(--card-accent-1)" stroke-width="1.4" />
+          <path d="M12 32 C20 24 28 24 32 32 C28 40 20 40 12 32 Z" fill="var(--card-accent-2)" fill-opacity="0.22" stroke="var(--card-accent-2)" stroke-width="1.4" />
+          <path d="M52 32 C44 40 36 40 32 32 C36 24 44 24 52 32 Z" fill="var(--card-accent-2)" fill-opacity="0.22" stroke="var(--card-accent-2)" stroke-width="1.4" />
+          <circle cx="32" cy="32" r="3.5" fill="#ffffff" />
+        </svg>
+      `;
+    }
+    return `
+      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <circle cx="32" cy="32" r="23" stroke="currentColor" stroke-opacity="0.42" stroke-width="1.4" stroke-dasharray="5 5" />
+        <ellipse cx="32" cy="32" rx="22" ry="9" transform="rotate(-24 32 32)" stroke="var(--card-accent-1)" stroke-opacity="0.72" stroke-width="1.4" />
+        <ellipse cx="32" cy="32" rx="22" ry="9" transform="rotate(24 32 32)" stroke="currentColor" stroke-opacity="0.58" stroke-width="1.4" />
+        <path d="M32 16 L35.2 28.8 L48 32 L35.2 35.2 L32 48 L28.8 35.2 L16 32 L28.8 28.8 Z" fill="var(--card-accent-2)" fill-opacity="0.25" stroke="currentColor" stroke-width="1.4" />
+        <circle cx="32" cy="32" r="3.2" fill="#ffffff" />
+      </svg>
+    `;
+  }
+
   function createCard(symbol, index) {
     const btn = document.createElement("button");
     btn.type = "button";
@@ -191,10 +225,16 @@
     btn.style.setProperty("--i", String(index));
     btn.setAttribute("role", "gridcell");
     btn.setAttribute("aria-label", `Hidden card ${index + 1}`);
+    const cardNumber = String(index + 1).padStart(2, "0");
     btn.innerHTML = `
       <span class="card__inner">
         <span class="card__face card__front" aria-hidden="true">
-          <span class="card__glyph">?</span>
+          <span class="card__corner card__corner--tl"></span>
+          <span class="card__corner card__corner--tr"></span>
+          <span class="card__corner card__corner--bl"></span>
+          <span class="card__corner card__corner--br"></span>
+          <span class="card__emblem">${getCardEmblemMarkup()}</span>
+          <span class="card__num">${cardNumber}</span>
         </span>
         <span class="card__face card__back" aria-hidden="true">
           <span class="card__emoji">${symbol}</span>
@@ -226,7 +266,7 @@
     seconds = 0;
     started = false;
 
-    boardEl.className = `board board--${difficulty}`;
+    boardEl.className = `board board--${difficulty} board--theme-${theme}`;
     boardEl.innerHTML = "";
     deck.forEach((symbol, index) => {
       boardEl.appendChild(createCard(symbol, index));

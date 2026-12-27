@@ -187,6 +187,7 @@
     btn.type = "button";
     btn.className = "card";
     btn.dataset.symbol = symbol;
+    btn.dataset.index = String(index + 1);
     btn.style.setProperty("--i", String(index));
     btn.setAttribute("role", "gridcell");
     btn.setAttribute("aria-label", `Hidden card ${index + 1}`);
@@ -302,8 +303,8 @@
     window.setTimeout(() => {
       a.classList.remove("is-flipped", "is-mismatch");
       b.classList.remove("is-flipped", "is-mismatch");
-      a.setAttribute("aria-label", "Hidden card");
-      b.setAttribute("aria-label", "Hidden card");
+      a.setAttribute("aria-label", `Hidden card ${a.dataset.index}`);
+      b.setAttribute("aria-label", `Hidden card ${b.dataset.index}`);
       resetSelection();
     }, 760);
   }

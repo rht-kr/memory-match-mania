@@ -207,6 +207,16 @@ body {
   background: linear-gradient(135deg, rgba(139, 92, 246, 0.34), rgba(79, 140, 255, 0.28));
 }
 
+.icon-btn--install {
+  border-color: rgba(52, 211, 153, 0.42);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(103, 232, 249, 0.16));
+}
+
+.icon-btn--install.is-installed {
+  border-color: rgba(52, 211, 153, 0.55);
+  color: var(--emerald);
+}
+
 .badge {
   display: inline-grid;
   place-items: center;
@@ -836,6 +846,30 @@ kbd {
   border: 0;
   color: #070812;
   background: linear-gradient(90deg, var(--violet-soft), var(--cyan));
+}
+
+.install-steps {
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  text-align: left;
+}
+
+.install-steps li {
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.install-steps strong,
+.install-steps b {
+  color: var(--text);
 }
 
 /* Responsive */

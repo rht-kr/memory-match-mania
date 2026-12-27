@@ -2,10 +2,15 @@
 
 A sleek, responsive browser-based **3D card matching game** built with vanilla HTML5, CSS3, JavaScript, and Web Audio API.
 
-## Live Demo
+## Live Demo & Download (Installable App / PWA)
 
 - **Play online:** https://rht-kr.github.io/memory-match-mania/
 - **Portfolio:** https://professional-portfolio-one-mauve.vercel.app
+
+You can install Memory Match Mania as a standalone offline-ready app directly from the browser:
+- **Android / Chrome:** Tap **Install** in the top bar (or browser menu **⋮ → Install app**).
+- **iPhone / iPad (Safari):** Tap **Share → Add to Home Screen**.
+- **Desktop (Chrome / Edge):** Click **Install** in the top bar or the address-bar install icon.
 
 ## Features
 

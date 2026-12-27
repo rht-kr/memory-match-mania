@@ -4,16 +4,22 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#070812" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Memory Match" />
     <meta name="description" content="Memory Match Mania — A sleek browser-based 3D card matching game with difficulty levels, themes, combo streaks, sound effects, hints, and local best scores." />
     <title>Memory Match Mania — 3D Card Matching Game</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./style.css?v=3" />
+    <link rel="stylesheet" href="./style.css?v=4" />
   </head>
   <body>
     <div class="ambient-bg" aria-hidden="true">
@@ -43,6 +49,10 @@
           <button id="sound-btn" class="icon-btn" type="button" aria-pressed="true" title="Toggle sound (M)">
             <span id="sound-icon" aria-hidden="true">🔊</span>
             <span class="btn-label" id="sound-label">Sound</span>
+          </button>
+          <button id="install-btn" class="icon-btn icon-btn--install" type="button" title="Download & Install App">
+            <span aria-hidden="true">⬇️</span>
+            <span class="btn-label" id="install-label">Install</span>
           </button>
           <button id="restart-btn" class="icon-btn icon-btn--primary" type="button" title="Restart game (R)">
             <span aria-hidden="true">↻</span>
@@ -145,6 +155,24 @@
       </div>
     </div>
 
-    <script src="./script.js?v=3"></script>
+    <div id="install-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="install-title" hidden>
+      <div class="modal-card modal-card--install">
+        <span class="modal-kicker">OFFLINE APP</span>
+        <h2 id="install-title">Install Memory Match Mania</h2>
+        <p class="modal-subtitle" id="install-subtitle">Download it to your home screen or desktop to play fullscreen — even offline.</p>
+
+        <ul class="install-steps">
+          <li><strong>Android (Chrome):</strong> Tap <b>⋮ Menu</b> → <b>Install app</b> / <b>Add to Home screen</b>.</li>
+          <li><strong>iPhone / iPad (Safari):</strong> Tap <b>Share</b> → <b>Add to Home Screen</b>.</li>
+          <li><strong>Desktop (Chrome / Edge):</strong> Click the <b>Install</b> icon in the address bar.</li>
+        </ul>
+
+        <div class="modal-actions">
+          <button id="install-close-btn" class="action-btn action-btn--primary" type="button">Got it</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="./script.js?v=4"></script>
   </body>
 </html>

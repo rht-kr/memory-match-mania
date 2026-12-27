@@ -196,7 +196,9 @@
         <span class="card__face card__front" aria-hidden="true">
           <span class="card__glyph">?</span>
         </span>
-        <span class="card__face card__back" aria-hidden="true">${symbol}</span>
+        <span class="card__face card__back" aria-hidden="true">
+          <span class="card__emoji">${symbol}</span>
+        </span>
       </span>
     `;
     btn.addEventListener("click", () => handleFlip(btn));

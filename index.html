@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070812" />
+    <meta name="description" content="Memory Match Mania — A sleek browser-based 3D card matching game with difficulty levels, themes, combo streaks, sound effects, hints, and local best scores." />
+    <title>Memory Match Mania — 3D Card Matching Game</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="ambient-bg" aria-hidden="true">
+      <span class="orb orb--violet"></span>
+      <span class="orb orb--cyan"></span>
+      <span class="orb orb--pink"></span>
+    </div>
+
+    <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand__mark" aria-hidden="true">MM</div>
+          <div>
+            <h1 class="brand__title">Memory Match <span>Mania</span></h1>
+            <p class="brand__subtitle">Flip, match pairs, build combos, and beat your best score</p>
+          </div>
+        </div>
+
+        <div class="topbar__actions">
+          <button id="hint-btn" class="icon-btn" type="button" title="Peek all cards (H)">
+            <span aria-hidden="true">💡</span>
+            <span class="btn-label">Peek</span>
+            <span id="hint-count" class="badge">2</span>
+          </button>
+          <button id="sound-btn" class="icon-btn" type="button" aria-pressed="true" title="Toggle sound (M)">
+            <span id="sound-icon" aria-hidden="true">🔊</span>
+            <span class="btn-label" id="sound-label">Sound</span>
+          </button>
+          <button id="restart-btn" class="icon-btn icon-btn--primary" type="button" title="Restart game (R)">
+            <span aria-hidden="true">↻</span>
+            <span class="btn-label">New Game</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="controls-bar" aria-label="Game settings">
+        <div class="control-group" role="group" aria-label="Difficulty">
+          <span class="control-label">Difficulty</span>
+          <div class="segmented" id="difficulty-controls">
+            <button type="button" class="seg-btn" data-difficulty="easy">Easy <span>4×3</span></button>
+            <button type="button" class="seg-btn is-active" data-difficulty="medium">Medium <span>4×4</span></button>
+            <button type="button" class="seg-btn" data-difficulty="hard">Hard <span>6×4</span></button>
+          </div>
+        </div>
+
+        <div class="control-group" role="group" aria-label="Card theme">
+          <span class="control-label">Theme</span>
+          <div class="segmented" id="theme-controls">
+            <button type="button" class="seg-btn is-active" data-theme="space">🚀 Space</button>
+            <button type="button" class="seg-btn" data-theme="arcade">💎 Arcade</button>
+            <button type="button" class="seg-btn" data-theme="nature">🌙 Nature</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="hud" aria-label="Game statistics">
+        <div class="stat-card">
+          <span class="stat-label">Moves</span>
+          <strong class="stat-value" id="moves-value">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Time</span>
+          <strong class="stat-value" id="timer-value">00:00</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Matches</span>
+          <strong class="stat-value" id="matches-value">0 / 8</strong>
+        </div>
+        <div class="stat-card stat-card--accent">
+          <span class="stat-label">Combo</span>
+          <strong class="stat-value" id="combo-value">×0</strong>
+        </div>
+        <div class="stat-card stat-card--best">
+          <span class="stat-label">Best</span>
+          <strong class="stat-value" id="best-value">—</strong>
+        </div>
+      </section>
+
+      <main class="board-stage">
+        <div id="combo-toast" class="combo-toast" role="status" aria-live="polite"></div>
+        <div id="board" class="board board--medium" role="grid" aria-label="Memory card grid"></div>
+      </main>
+
+      <footer class="app-footer">
+        <p class="footer-hint">
+          Shortcuts: <kbd>R</kbd> New Game · <kbd>H</kbd> Peek · <kbd>M</kbd> Mute
+        </p>
+        <p class="footer-credit">
+          Built by <a href="https://professional-portfolio-one-mauve.vercel.app" target="_blank" rel="noreferrer">Rohit Kumar</a>
+          · <a href="https://github.com/rht-kr/memory-match-mania" target="_blank" rel="noreferrer">Source on GitHub</a>
+        </p>
+      </footer>
+    </div>
+
+    <div id="win-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="win-title" hidden>
+      <div class="modal-card">
+        <div class="modal-stars" id="win-stars" aria-label="Star rating"></div>
+        <span class="modal-kicker" id="win-kicker">ROUND COMPLETE</span>
+        <h2 id="win-title">Sharp Memory!</h2>
+        <p class="modal-subtitle" id="win-subtitle">Every pair matched with focus and speed.</p>
+
+        <div class="modal-stats">
+          <div>
+            <span>Moves</span>
+            <strong id="win-moves">0</strong>
+          </div>
+          <div>
+            <span>Time</span>
+            <strong id="win-time">00:00</strong>
+          </div>
+          <div>
+            <span>Accuracy</span>
+            <strong id="win-accuracy">0%</strong>
+          </div>
+          <div>
+            <span>Max Combo</span>
+            <strong id="win-combo">×0</strong>
+          </div>
+        </div>
+
+        <p class="modal-record" id="win-record" hidden>🏆 New best score for this difficulty!</p>
+
+        <div class="modal-actions">
+          <button id="play-again-btn" class="action-btn action-btn--primary" type="button">Play Again</button>
+          <button id="next-level-btn" class="action-btn" type="button">Try Hard Mode</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
